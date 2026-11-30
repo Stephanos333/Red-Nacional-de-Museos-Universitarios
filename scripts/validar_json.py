@@ -173,7 +173,11 @@ def main():
         print("[VALIDACIÓN ERROR] Faltan src/data/museos.json o src/data/stats.json.")
         return 1
 
-    person_tokens = R.load_person_tokens()
+    try:
+        person_tokens = R.load_person_tokens()
+    except R.RawCsvError as e:
+        print(f"[VALIDACIÓN ERROR] La base cruda local no se pudo leer: {e}")
+        return 1
     modo = ("con nombres de la base cruda local" if person_tokens is not None
             else "sin base cruda (modo CI: reglas heurísticas)")
     errors = validate(museos, stats, faq, person_tokens)

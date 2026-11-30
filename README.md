@@ -2,6 +2,8 @@
 
 Portal web oficial y directorio público de la **Red Nacional de Museos Universitarios (RNMU)** de Colombia. Este proyecto opera con **costo $0 de infraestructura**, alojado en un repositorio público de GitHub y desplegado automáticamente en **GitHub Pages**.
 
+🌐 **Sitio publicado:** https://rnmu.org
+
 ---
 
 ## 🏛️ Sobre la RNMU
@@ -57,7 +59,8 @@ La política completa está en `.kiro/steering/data-privacy.md`.
 │   └── specs/                # Specs de Kiro (requirements, design, tasks)
 ├── data-raw/                 # EXCLUIDA EN GIT (almacenamiento de bases crudas)
 ├── docs/
-│   └── analisis_duplicados_y_urls.md  # Pendientes de depuración para el comité
+│   ├── analisis_duplicados_y_urls.md     # Pendientes de depuración para el comité
+│   └── guia_actualizacion_base_museos.md # Guía paso a paso para actualizar el directorio
 ├── scripts/
 │   ├── rnmu_rules.py         # Reglas compartidas (lista blanca, catálogos, correos)
 │   ├── limpiar_base.py       # Pipeline ETL
@@ -101,7 +104,7 @@ npm run build
 ---
 
 ## 🌐 Despliegue en GitHub Pages ($0 Costo)
-El flujo en `.github/workflows/deploy.yml` compila y publica automáticamente el sitio en GitHub Pages tras cada `push` a la rama `main`:
+El sitio se sirve desde la raíz del dominio propio `https://rnmu.org` (archivo `public/CNAME`; sin `base` en `astro.config.mjs`). El flujo en `.github/workflows/deploy.yml` compila y publica automáticamente el sitio en GitHub Pages tras cada `push` a la rama `main`:
 1. Falla si hay archivos de datos crudos (`data-raw/`, `.csv`, `.xlsx`, `.xls`) versionados.
 2. Ejecuta `scripts/validar_json.py`.
 3. Instala dependencias, ejecuta `astro check` y compila con Astro.

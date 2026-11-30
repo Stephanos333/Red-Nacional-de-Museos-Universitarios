@@ -22,7 +22,6 @@ import sys
 
 sys.dont_write_bytecode = True
 
-import csv
 import json
 import re
 from collections import Counter
@@ -427,33 +426,46 @@ def compute_stats(museos):
 # ---------------------------------------------------------------------------
 def procesar_base(input_csv_path, output_dir):
     print(f"[ETL] Leyendo base cruda desde: {input_csv_path}")
-    person_tokens = R.load_person_tokens(input_csv_path)
+    try:
+        rows = R.read_raw_rows(input_csv_path)
+        person_tokens = R.load_person_tokens(input_csv_path)
+    except R.RawCsvError as e:
+        print(f"[ETL ERROR] {e} No se escribió ningún archivo.")
+        return 1
     museos = []
 
-    with open(input_csv_path, mode="r", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        for i, row in enumerate(reader, start=1):
-            nombre_raw = row.get("Museo / entidad cultural") or ""
-            if not nombre_raw.strip():
-                continue
+    for i, row in enumerate(rows, start=2):  # i = número de fila en Excel (la 1 es el encabezado)
+        nombre_raw = row.get("Museo / entidad cultural") or ""
+        if not nombre_raw.strip():
+            continue
+        id_raw = (row.get("ID consolidado") or "").strip()
+        if not id_raw.isdigit():
+            print(f"[ETL ERROR] Fila {i}: 'ID consolidado' debe ser un número entero (encontrado: {id_raw!r}). "
+                  "No se escribió ningún archivo.")
+            return 1
+        try:
+            universidad = clean_universidad(row.get("Universidad / IES"))
+        except ValueError as e:
+            print(f"[ETL ERROR] Fila {i}: {e} No se escribió ningún archivo.")
+            return 1
 
-            nombre = clean_nombre(nombre_raw)
-            departamento = normalize_departamento(row.get("Departamento"))
-            item = {
-                "id": int(row.get("ID consolidado") or i),
-                "nombre": nombre,
-                "universidad": clean_universidad(row.get("Universidad / IES")),
-                "naturaleza": normalize_naturaleza(row.get("Naturaleza jurídica")),
-                "departamento": departamento,
-                "ciudad": normalize_ciudad(row.get("Ciudad / municipio"), departamento),
-                "direccion": clean_direccion(row.get("Dirección")),
-                "tipologia": clean_tipologia(row.get("Colección / tipología")),
-                "estadoAtencion": normalize_estado(row.get("Estado / atención al público")),
-                "registroSimco": normalize_simco(row.get("Registro SIMCO")),
-                "paginaWeb": clean_url(row.get("Página web")),
-                "correoInstitucional": clean_email(row, nombre, person_tokens),
-            }
-            museos.append(item)
+        nombre = clean_nombre(nombre_raw)
+        departamento = normalize_departamento(row.get("Departamento"))
+        item = {
+            "id": int(id_raw),
+            "nombre": nombre,
+            "universidad": universidad,
+            "naturaleza": normalize_naturaleza(row.get("Naturaleza jurídica")),
+            "departamento": departamento,
+            "ciudad": normalize_ciudad(row.get("Ciudad / municipio"), departamento),
+            "direccion": clean_direccion(row.get("Dirección")),
+            "tipologia": clean_tipologia(row.get("Colección / tipología")),
+            "estadoAtencion": normalize_estado(row.get("Estado / atención al público")),
+            "registroSimco": normalize_simco(row.get("Registro SIMCO")),
+            "paginaWeb": clean_url(row.get("Página web")),
+            "correoInstitucional": clean_email(row, nombre, person_tokens),
+        }
+        museos.append(item)
 
     museos.sort(key=lambda x: (R.fold(x["nombre"]), x["id"]))
     stats = compute_stats(museos)

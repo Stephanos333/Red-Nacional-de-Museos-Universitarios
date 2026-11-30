@@ -17,6 +17,7 @@ teléfonos ni ningún otro dato personal.
 """
 
 import csv
+import io
 import re
 import unicodedata
 from pathlib import Path
@@ -170,6 +171,49 @@ def museum_tokens(nombre):
     return tokens
 
 
+class RawCsvError(Exception):
+    """Error legible al leer la base cruda (formato, codificación o columnas)."""
+
+
+# Columnas de la base cruda que el ETL necesita. Los nombres deben coincidir exactamente.
+REQUIRED_COLUMNS = (
+    "ID consolidado", "Museo / entidad cultural", "Universidad / IES", "Naturaleza jurídica",
+    "Departamento", "Ciudad / municipio", "Dirección", "Colección / tipología",
+    "Estado / atención al público", "Registro SIMCO", "Página web", "Correo electrónico",
+)
+
+
+def read_raw_rows(csv_path=RAW_CSV):
+    """
+    Lee la base cruda tolerando los formatos que produce Excel en Windows:
+    UTF-8 (con o sin BOM) o ANSI (cp1252), y separador ',' o ';'.
+    Devuelve la lista de filas (dict). Lanza RawCsvError con un mensaje claro.
+    """
+    raw = Path(csv_path).read_bytes()
+    for encoding in ("utf-8-sig", "cp1252"):
+        try:
+            text = raw.decode(encoding)
+            break
+        except UnicodeDecodeError:
+            continue
+    else:
+        raise RawCsvError("No se pudo leer el archivo. Guárdelo desde Excel como 'CSV UTF-8 (delimitado por comas)'.")
+
+    header = text.splitlines()[0] if text else ""
+    delimiter = ";" if header.count(";") > header.count(",") else ","
+    reader = csv.DictReader(io.StringIO(text, newline=""), delimiter=delimiter)
+    fieldnames = [f.strip() for f in (reader.fieldnames or [])]
+    missing = [c for c in REQUIRED_COLUMNS if c not in fieldnames]
+    if missing:
+        raise RawCsvError(
+            "Faltan columnas obligatorias o cambiaron de nombre: " + ", ".join(f"'{c}'" for c in missing)
+            + ". Revise la primera fila del archivo.")
+    rows = []
+    for row in reader:
+        rows.append({(k or "").strip(): v for k, v in row.items()})
+    return rows
+
+
 def load_person_tokens(csv_path=RAW_CSV):
     """
     Tokens (>= 4 letras) de los nombres de directores y enlaces en la base cruda.
@@ -180,13 +224,10 @@ def load_person_tokens(csv_path=RAW_CSV):
     if not csv_path.exists():
         return None
     tokens = set()
-    with open(csv_path, mode="r", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        person_cols = [h for h in (reader.fieldnames or [])
-                       if h.startswith("Director o coordinador") or h.startswith("Nombre de la persona")]
-        for row in reader:
-            for col in person_cols:
-                for t in re.split(r"[^a-z]+", fold(row.get(col))):
+    for row in read_raw_rows(csv_path):
+        for col, value in row.items():
+            if col.startswith("Director o coordinador") or col.startswith("Nombre de la persona"):
+                for t in re.split(r"[^a-z]+", fold(value)):
                     if len(t) >= 4 and t not in PERSON_STOPWORDS:
                         tokens.add(t)
     return tokens

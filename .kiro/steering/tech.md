@@ -30,7 +30,10 @@ npm run build          # astro build
 ## 3. Infraestructura y Hosting
 - **Costo:** $0 COP / USD.
 - **Alojamiento:** Repositorio público `Stephanos333/Red-Nacional-de-Museos-Universitarios` + GitHub Pages (fuente: GitHub Actions).
-- **Rutas:** `site` y `base` en `astro.config.mjs` (sobrescribibles con `ASTRO_SITE` y `ASTRO_BASE`). Todos los enlaces internos usan `import.meta.env.BASE_URL`.
+- **Dominio:** `https://rnmu.org`, servido desde la raíz del dominio. DNS: registros A del dominio raíz hacia las IP de GitHub Pages y `www` como CNAME hacia `stephanos333.github.io`. La dirección antigua `https://stephanos333.github.io/Red-Nacional-de-Museos-Universitarios/` redirige con 301 a `https://rnmu.org/`.
+- **Registro del dominio:** Hostinger, cuenta del correo oficial de la Red. Adquirido el 2026-11-30; vence el **2027-11-30** (renovación anual de $58.900 COP). Es el único costo recurrente del proyecto; si vence, el sitio deja de resolver en `rnmu.org`, aunque GitHub Pages siga publicándolo.
+- **`public/CNAME`:** contiene una sola línea, `rnmu.org`; Astro lo copia a `dist/CNAME`. El dominio también debe estar configurado en *Settings → Pages* del repositorio, con "Enforce HTTPS" activado (en despliegues con GitHub Actions esa configuración es la que manda).
+- **Rutas:** `site: 'https://rnmu.org'` en `astro.config.mjs` (sobrescribible con `ASTRO_SITE`). No se define `base`, así que `import.meta.env.BASE_URL` es `'/'`. Los enlaces internos se construyen con `BASE_URL` (helper `getHref`); no se deben escribir rutas con el nombre del repositorio.
 - **CI/CD (`.github/workflows/deploy.yml`), en cada push a `main`:**
   1. Falla si hay archivos `data-raw/`, `.csv`, `.xlsx` o `.xls` versionados.
   2. `python scripts/validar_json.py` (sin base cruda: reglas heurísticas de correo).
