@@ -32,7 +32,7 @@ export interface Museo {
 export type EstadoAtencion = 'Abierto' | 'Cita previa' | 'Cerrado temporalmente' | 'Cerrado' | 'Sin información';
 
 const ESTADO_BADGE: Record<EstadoAtencion, { className: string; label: string; short: string; dot?: string }> = {
-  Abierto: { className: 'badge-open', label: 'Abierto', short: 'Abierto', dot: 'bg-emerald-500' },
+  Abierto: { className: 'badge-open', label: 'Abierto', short: 'Abierto', dot: 'bg-rnmu-green' },
   'Cita previa': { className: 'badge-appointment', label: 'Cita previa', short: 'Cita previa' },
   'Cerrado temporalmente': { className: 'badge-closed', label: 'Cierre temporal', short: 'Cierre temp.' },
   Cerrado: { className: 'badge-closed', label: 'Cerrado', short: 'Cerrado' },
@@ -360,8 +360,8 @@ export const DirectorioMuseos: React.FC<DirectorioMuseosProps> = ({ initialMuseo
                   <h3 className="text-base font-serif font-bold text-gray-900 group-hover:text-brand-burgundy-800 transition-colors leading-snug">
                     {museo.nombre}
                   </h3>
-                  <p className="text-xs font-semibold text-brand-navy-700 flex items-center gap-1.5 mt-1.5">
-                    <Building2 className="w-3.5 h-3.5 shrink-0 text-brand-navy-500" />
+                  <p className="text-xs font-semibold text-rnmu-muted flex items-center gap-1.5 mt-1.5">
+                    <Building2 className="w-3.5 h-3.5 shrink-0 text-gray-500" />
                     <span>{museo.universidad}</span>
                   </p>
                 </div>
@@ -392,14 +392,14 @@ export const DirectorioMuseos: React.FC<DirectorioMuseosProps> = ({ initialMuseo
                     href={museo.paginaWeb}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-brand-burgundy-800 bg-brand-burgundy-50 hover:bg-brand-burgundy-100 transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-rnmu-secondary bg-rnmu-secondary-light hover:bg-brand-navy-100 hover:text-rnmu-secondary-dark transition-colors"
                   >
                     <Globe className="w-3.5 h-3.5" />
                     Sitio Oficial
-                    <ExternalLink className="w-3 h-3 text-brand-burgundy-500" />
+                    <ExternalLink className="w-3 h-3" />
                   </a>
                 ) : (
-                  <span className="flex-1 text-center py-2 text-xs text-gray-400 bg-gray-50 rounded-xl">
+                  <span className="flex-1 text-center py-2 text-xs text-gray-500 bg-gray-50 rounded-xl">
                     Sin web externa
                   </span>
                 )}
@@ -457,9 +457,9 @@ export const DirectorioMuseos: React.FC<DirectorioMuseosProps> = ({ initialMuseo
                     </td>
                     <td className="px-4 py-3.5">
                       {museo.registroSimco === 'Sí' ? (
-                        <span className="text-emerald-700 font-medium">Registrado ✓</span>
+                        <span className="text-rnmu-secondary font-medium">Registrado ✓</span>
                       ) : (
-                        <span className="text-gray-400">{museo.registroSimco}</span>
+                        <span className="text-gray-500">{museo.registroSimco}</span>
                       )}
                     </td>
                     <td className="px-4 py-3.5 text-right space-x-2">
@@ -468,7 +468,7 @@ export const DirectorioMuseos: React.FC<DirectorioMuseosProps> = ({ initialMuseo
                           href={museo.paginaWeb}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex p-1.5 rounded-lg text-brand-burgundy-700 hover:bg-brand-burgundy-50"
+                          className="inline-flex p-1.5 rounded-lg text-rnmu-secondary hover:bg-rnmu-secondary-light"
                           title="Visitar sitio web"
                         >
                           <Globe className="w-4 h-4" />

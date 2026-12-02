@@ -13,10 +13,10 @@ const featuredMuseos = museosData.slice(0, 6);
 
 // Color del indicador de estado: solo los museos abiertos llevan punto verde.
 const estadoStyle: Record<string, { text: string; dot: string }> = {
-  Abierto: { text: 'text-emerald-700', dot: 'bg-emerald-500' },
-  'Cita previa': { text: 'text-amber-700', dot: 'bg-amber-500' },
-  'Cerrado temporalmente': { text: 'text-rose-700', dot: 'bg-rose-500' },
-  Cerrado: { text: 'text-rose-700', dot: 'bg-rose-500' },
+  Abierto: { text: 'text-rnmu-green-dark', dot: 'bg-rnmu-green' },
+  'Cita previa': { text: 'text-rnmu-ochre-dark', dot: 'bg-rnmu-ochre' },
+  'Cerrado temporalmente': { text: 'text-rnmu-crimson-dark', dot: 'bg-rnmu-crimson' },
+  Cerrado: { text: 'text-rnmu-crimson-dark', dot: 'bg-rnmu-crimson' },
   'Sin información': { text: 'text-gray-500', dot: 'bg-gray-400' },
 };
 ---
@@ -26,9 +26,9 @@ const estadoStyle: Record<string, { text: string; dot: string }> = {
   description="Red Nacional de Museos Universitarios de Colombia (RNMU). Espacio de articulación, caracterización y cooperación entre museos, colecciones y espacios patrimoniales de las IES colombianas."
 >
   <!-- Hero Section -->
-  <section class="relative bg-gradient-to-b from-brand-burgundy-950 via-brand-burgundy-900 to-gray-950 text-white overflow-hidden py-20 lg:py-28">
+  <section class="relative bg-gradient-to-br from-rnmu-primary-dark to-rnmu-primary text-white overflow-hidden py-20 lg:py-28">
     <!-- Subtle background geometric overlay -->
-    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#c59b27_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#D9A006_1px,transparent_1px)] [background-size:24px_24px]"></div>
     
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-6">
@@ -50,7 +50,7 @@ const estadoStyle: Record<string, { text: string; dot: string }> = {
         <div class="flex flex-wrap items-center gap-4 pt-4">
           <a
             href={getHref('/directorio')}
-            class="px-6 py-3.5 rounded-xl bg-brand-gold-500 hover:bg-brand-gold-400 text-gray-950 text-sm font-bold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2"
+            class="px-6 py-3.5 rounded-xl bg-white hover:bg-rnmu-primary-light text-rnmu-primary text-sm font-bold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -142,7 +142,7 @@ const estadoStyle: Record<string, { text: string; dot: string }> = {
 
         <!-- Pilar 4 -->
         <div class="bg-gray-50/70 rounded-2xl p-6 border border-gray-100 hover:border-brand-burgundy-200 hover:bg-white hover:shadow-sm transition-all space-y-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
+          <div class="w-10 h-10 rounded-xl bg-rnmu-green-soft text-rnmu-green-dark flex items-center justify-center font-bold">
             04
           </div>
           <h3 class="font-serif font-bold text-base text-gray-900">Acreditación CNA</h3>
@@ -186,7 +186,7 @@ const estadoStyle: Record<string, { text: string; dot: string }> = {
                 </span>
               </div>
               <h3 class="font-serif font-bold text-base text-gray-900">{museo.nombre}</h3>
-              <p class="text-xs text-brand-navy-700 font-medium">{museo.universidad}</p>
+              <p class="text-xs text-rnmu-muted font-medium">{museo.universidad}</p>
               {museo.tipologia && <p class="text-xs text-gray-600 line-clamp-2">{museo.tipologia}</p>}
             </div>
             <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
@@ -199,7 +199,7 @@ const estadoStyle: Record<string, { text: string; dot: string }> = {
                   href={museo.paginaWeb}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-brand-burgundy-700 hover:text-brand-burgundy-900 font-semibold"
+                  class="text-rnmu-secondary hover:text-rnmu-secondary-dark font-semibold"
                 >
                   Sitio web ↗
                 </a>
@@ -212,7 +212,7 @@ const estadoStyle: Record<string, { text: string; dot: string }> = {
   </section>
 
   <!-- CTA Banner Caracterización -->
-  <section class="py-16 bg-gradient-to-r from-brand-burgundy-900 via-brand-burgundy-950 to-gray-900 text-white">
+  <section class="py-16 bg-gradient-to-r from-rnmu-primary to-rnmu-primary-dark text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="bg-white/5 border border-white/10 rounded-3xl p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-8">
         <div class="max-w-2xl space-y-4">
@@ -230,7 +230,7 @@ const estadoStyle: Record<string, { text: string; dot: string }> = {
         <div class="flex flex-col sm:flex-row lg:flex-col gap-3 w-full sm:w-auto shrink-0">
           <a
             href={getHref('/caracterizacion')}
-            class="px-6 py-3.5 rounded-xl bg-brand-gold-500 hover:bg-brand-gold-400 text-gray-950 text-sm font-bold text-center shadow-lg transition-all"
+            class="px-6 py-3.5 rounded-xl bg-white hover:bg-rnmu-primary-light text-rnmu-primary text-sm font-bold text-center shadow-lg transition-all"
           >
             Quiero Realizar la Caracterización
           </a>
@@ -238,7 +238,7 @@ const estadoStyle: Record<string, { text: string; dot: string }> = {
             href="https://wa.me/573164963906"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold text-center transition-all inline-flex items-center justify-center gap-2"
+            class="px-6 py-3.5 rounded-xl bg-rnmu-green hover:bg-rnmu-green-dark text-white text-sm font-semibold text-center transition-all inline-flex items-center justify-center gap-2"
           >
             <span>Consultar por WhatsApp</span>
           </a>

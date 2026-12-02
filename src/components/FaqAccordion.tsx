@@ -62,8 +62,8 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items }) => {
               aria-pressed={active}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors ${
                 active
-                  ? 'bg-brand-burgundy-800 text-white border-brand-burgundy-800 shadow-sm'
-                  : 'bg-white text-gray-700 border-gray-200 hover:border-brand-burgundy-200 hover:text-brand-burgundy-800'
+                  ? 'bg-rnmu-secondary text-white border-rnmu-secondary shadow-sm'
+                  : 'bg-white text-gray-700 border-gray-200 hover:border-rnmu-secondary/40 hover:text-rnmu-secondary'
               }`}
             >
               {cat} ({countFor(cat)})
@@ -166,7 +166,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items }) => {
                           <ul className="space-y-1.5 pl-2 mt-2">
                             {paragraph.split('\n').map((line, lIdx) => (
                               <li key={lIdx} className="flex items-start gap-2 text-xs sm:text-sm text-gray-600">
-                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                                <CheckCircle2 className="w-4 h-4 text-rnmu-green shrink-0 mt-0.5" />
                                 <span>{line.replace(/^- /, '')}</span>
                               </li>
                             ))}

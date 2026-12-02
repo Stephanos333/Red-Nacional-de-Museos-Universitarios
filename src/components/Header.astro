@@ -12,25 +12,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const getHref = (href: string) => (href === '/' ? `${base}/` : `${base}${href}`);
 ---
 
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-burgundy-100 shadow-sm transition-all">
+<!-- Barra de navegación sobre Blanco Puro: el logo pierde legibilidad sobre fondos de color -->
+<header class="sticky top-0 z-50 bg-rnmu-surface border-b border-rnmu-border shadow-sm transition-all">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
-      <!-- Logo & Institutional Brand -->
-      <a href={getHref('/')} class="flex items-center gap-3.5 group text-left">
-        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-burgundy-800 to-brand-burgundy-950 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-          <svg class="w-7 h-7 text-brand-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 21h18"/>
-            <path d="M5 21V10l7-5 7 5v11"/>
-            <path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/>
-            <circle cx="12" cy="7" r="1"/>
-          </svg>
-        </div>
-        <div>
-          <span class="block text-xs uppercase tracking-widest text-brand-burgundy-800 font-bold">Red Nacional de</span>
-          <span class="block text-lg font-serif font-bold text-gray-900 leading-tight group-hover:text-brand-burgundy-800 transition-colors">
+      <!-- Logo: emblema + nombre en texto (el logo completo sería ilegible a esta altura) -->
+      <a href={getHref('/')} class="flex items-center gap-3 group text-left" aria-label="Red Nacional de Museos Universitarios, ir al inicio">
+        <img
+          src={`${base}/brand/emblema-rnmu.png`}
+          alt=""
+          width="56"
+          height="56"
+          class="w-14 h-14 shrink-0 object-contain"
+        />
+        <div class="leading-none">
+          <span class="block text-[11px] uppercase tracking-[0.18em] text-rnmu-muted font-semibold">Red Nacional de</span>
+          <span class="block mt-1 text-base sm:text-lg font-extrabold uppercase tracking-tight text-rnmu-primary group-hover:text-rnmu-primary-dark transition-colors">
             Museos Universitarios
           </span>
-          <span class="block text-[11px] text-gray-500 font-medium">Colombia • Red Temática PFM</span>
+          <span class="hidden sm:block mt-1 text-[11px] text-gray-500 font-medium">Colombia • Red Temática PFM</span>
         </div>
       </a>
 

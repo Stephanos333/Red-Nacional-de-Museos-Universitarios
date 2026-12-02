@@ -25,8 +25,8 @@ const pubPercent = Math.round((porNaturaleza['Pública'] / totalMuseos) * 100);
 const privPercent = Math.round((porNaturaleza['Privada'] / totalMuseos) * 100);
 const abiertosPercent = Math.round(((porEstadoAtencion['Abierto'] + porEstadoAtencion['Cita previa']) / totalMuseos) * 100);
 const simcoTiles = [
-  { label: 'Registrados', value: porSimco['Sí'], box: 'bg-sky-50/70 border-sky-100', num: 'text-sky-900', txt: 'text-sky-800' },
-  { label: 'En proceso', value: porSimco['En proceso / Por confirmar'], box: 'bg-amber-50/70 border-amber-100', num: 'text-amber-900', txt: 'text-amber-800' },
+  { label: 'Registrados', value: porSimco['Sí'], box: 'bg-rnmu-secondary-light/70 border-rnmu-secondary-light', num: 'text-rnmu-secondary-dark', txt: 'text-rnmu-secondary-dark' },
+  { label: 'En proceso', value: porSimco['En proceso / Por confirmar'], box: 'bg-rnmu-ochre-soft/70 border-rnmu-ochre-soft', num: 'text-rnmu-ochre-dark', txt: 'text-rnmu-ochre-dark' },
   { label: 'No registrados', value: porSimco['No'], box: 'bg-gray-50 border-gray-200', num: 'text-gray-900', txt: 'text-gray-700' },
   { label: 'Sin información', value: porSimco['Sin información'], box: 'bg-gray-50 border-gray-200', num: 'text-gray-900', txt: 'text-gray-700' },
 ];
@@ -64,10 +64,10 @@ const simcoTiles = [
       </div>
     </div>
 
-    <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm relative overflow-hidden group">
-      <div class="absolute -right-3 -bottom-3 w-20 h-20 bg-emerald-50 rounded-full group-hover:scale-110 transition-transform -z-0"></div>
+    <div class="bg-white rounded-2xl p-6 border border-rnmu-green-soft shadow-sm relative overflow-hidden group">
+      <div class="absolute -right-3 -bottom-3 w-20 h-20 bg-rnmu-green-soft rounded-full group-hover:scale-110 transition-transform -z-0"></div>
       <div class="relative z-10 space-y-1">
-        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-800">Atención al Público</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-rnmu-green-dark">Atención al Público</span>
         <div class="text-3xl sm:text-4xl font-serif font-black text-gray-900 tracking-tight">{abiertosPercent}%</div>
         <p class="text-xs text-gray-500">Abiertos permanente o con cita previa</p>
       </div>
@@ -125,26 +125,26 @@ const simcoTiles = [
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs font-medium text-gray-700">
               <span class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-rnmu-secondary"></span>
                 Universidades Públicas
               </span>
               <span class="font-bold text-gray-900">{porNaturaleza['Pública']} ({pubPercent}%)</span>
             </div>
             <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-blue-600 h-full rounded-full" style={`width: ${pubPercent}%`}></div>
+              <div class="bg-rnmu-secondary h-full rounded-full" style={`width: ${pubPercent}%`}></div>
             </div>
           </div>
 
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs font-medium text-gray-700">
               <span class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-rnmu-primary"></span>
                 Universidades Privadas
               </span>
               <span class="font-bold text-gray-900">{porNaturaleza['Privada']} ({privPercent}%)</span>
             </div>
             <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-purple-600 h-full rounded-full" style={`width: ${privPercent}%`}></div>
+              <div class="bg-rnmu-primary h-full rounded-full" style={`width: ${privPercent}%`}></div>
             </div>
           </div>
         </div>

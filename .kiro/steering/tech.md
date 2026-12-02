@@ -2,7 +2,13 @@
 
 ## 1. Stack Tecnológico (versiones reales del lockfile)
 - **Generador de Sitios Estáticos (SSG):** Astro 4.16.x (`output: "static"`). Cero JavaScript por defecto; solo las islas React se hidratan.
-- **Estilos:** Tailwind CSS 3.4.x vía `@astrojs/tailwind` 5.1.x (`applyBaseStyles: false`; las directivas viven en `src/styles/global.css`). Paleta institucional `brand-*` (burgundy, navy, gold, parchment) en `tailwind.config.mjs`.
+- **Estilos:** Tailwind CSS 3.4.x vía `@astrojs/tailwind` 5.1.x (`applyBaseStyles: false`; las directivas y las etiquetas `.badge-*` viven en `src/styles/global.css`).
+- **Paleta institucional (derivada del logo, regla 60-30-10):** tokens `rnmu-*` en `tailwind.config.mjs`.
+  - 60 % base galería: `rnmu-bg` #FAF9F6, `rnmu-surface` #FFFFFF, `rnmu-ink` #22252A, `rnmu-muted` #525860, `rnmu-border` #E2E4E8.
+  - 30 % par institucional: `rnmu-primary` #7D0F21 (CTA, encabezados, barra activa), `rnmu-primary-dark` #5C0A17 (hover, hero, footer), `rnmu-primary-light` #F9EBEE; `rnmu-secondary` #00529B (enlaces, pestañas activas, SIMCO), `rnmu-secondary-dark` #003D75, `rnmu-secondary-light` #E8F1FA.
+  - 10 % acentos, solo en etiquetas, estados y categorías: verde #3E7D20 "Abierto", ocre #C96D04 "Cita previa", carmesí #C62828 "Cerrado", dorado #D9A006 solo decorativo. Como texto sobre fondo suave se usan las variantes `-dark` (ocre y dorado no cumplen AA en texto pequeño).
+  - Las escalas `brand-burgundy`, `brand-navy`, `brand-gold` y `gray` están recalculadas sobre esta paleta. Para texto, usar `gray-500` o más oscuro.
+- **Logo:** el original va en `public/brand/logo-rnmu-original.png`; `python scripts/generar_logos.py` genera el emblema del encabezado, el logo del footer, los favicons y la imagen para redes sociales. El logo siempre va sobre Blanco Puro (encabezado blanco o pastilla blanca en el footer).
 - **Islas de Interactividad:** React 18.3 + TypeScript 5 (modo `strict`) mediante `@astrojs/react` 3.6.x. Iconos con `lucide-react`.
   - `DirectorioMuseos.tsx`: búsqueda y filtros del directorio.
   - `FaqAccordion.tsx`: acordeón de preguntas frecuentes con selector por categoría.
