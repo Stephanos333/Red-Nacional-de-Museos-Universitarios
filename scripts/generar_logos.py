@@ -10,7 +10,7 @@ Salidas:
     public/brand/logo-rnmu.png     Logo completo recortado (footer y portada del informe PDF).
     public/brand/emblema-rnmu.png  Solo el emblema, fondo transparente (encabezado del sitio).
     public/brand/og-rnmu.png       1200x630 para vista previa en redes sociales.
-    public/favicon.png             48x48, emblema transparente (pestaña del navegador).
+    public/favicon.png             48x48, emblema sobre cuadro blanco redondeado (pestaña del navegador).
     public/apple-touch-icon.png    180x180, emblema sobre blanco (acceso directo en iPhone/iPad).
 
 Uso:
@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 try:
-    from PIL import Image
+    from PIL import Image, ImageDraw
 except ImportError:
     print("[LOGOS ERROR] Falta Pillow. Instálelo con: pip install pillow")
     sys.exit(1)
@@ -145,8 +145,14 @@ def main():
     emblem_sq = square_on_white(original, find_emblem_box(original), 0.03)
     resized(white_to_alpha(resized(emblem_sq, (192, 192))), (160, 160)).save(BRAND / "emblema-rnmu.png", optimize=True)
 
-    # 3. Favicon y acceso directo
-    white_to_alpha(resized(emblem_sq, (48, 48))).save(ROOT / "public" / "favicon.png", optimize=True)
+    # 3. Favicon (emblema sobre cuadro blanco redondeado: el libro y el átomo son gris
+    #    oscuro y se perderían en pestañas con modo oscuro) y acceso directo
+    big = 192
+    fav = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    ImageDraw.Draw(fav).rounded_rectangle((0, 0, big - 1, big - 1), radius=40, fill=(255, 255, 255, 255))
+    inner = white_to_alpha(resized(emblem_sq, (172, 172)))
+    fav.alpha_composite(inner, ((big - 172) // 2, (big - 172) // 2))
+    resized(fav, (48, 48)).save(ROOT / "public" / "favicon.png", optimize=True)
     touch = Image.new("RGB", (180, 180), (255, 255, 255))
     touch.paste(resized(emblem_sq, (156, 156)), (12, 12))
     touch.save(ROOT / "public" / "apple-touch-icon.png", optimize=True)
